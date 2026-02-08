@@ -17,7 +17,7 @@ const Fashion = () => {
     if (cookieData) {
       let y = JSON.parse(cookieData);
       axios
-        .delete(`http://localhost:5000/delprod/${id}`, {
+        .delete(`https://backend-ecom-3.onrender.com/delprod/${id}`, {
           headers: { authorization: y.token },
         })
         .then(() => {
@@ -38,7 +38,7 @@ const Fashion = () => {
       obj.updstate(y);
     }
     axios
-      .get("http://localhost:5000/getprodbycat/fashion")
+      .get("https://backend-ecom-3.onrender.com/getprodbycat/fashion")
       .then((res) => {
         setProds(res.data);
       })
@@ -59,7 +59,7 @@ const Fashion = () => {
         img: item.img,
       };
       axios
-        .post("http://localhost:5000/addcart", pdata, {
+        .post("https://backend-ecom-3.onrender.com/addcart", pdata, {
           headers: { authorization: y.token },
         })
         .then(() => {
@@ -111,7 +111,7 @@ const Fashion = () => {
         {prods.map((item) => (
           <div key={item._id} className="prod">
             <div className="prodimg">
-              <img src={`http://localhost:5000/prodimgs/${item.img}`} alt={item.title} />
+              <img src={`https://backend-ecom-3.onrender.com/prodimgs/${item.img}`} alt={item.title} />
             </div>
             <div className="info">
               <h3>{item.title}</h3>

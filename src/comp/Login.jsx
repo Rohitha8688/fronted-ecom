@@ -15,7 +15,7 @@ const Login = () => {
   let login=async()=>{
     try
     {
-    let res=await axios.post("http://localhost:5000/login",data)
+    let res=await axios.post("https://backend-ecom-3.onrender.com/login",data)
     if(res.data.token!=undefined)
     {
       Cookies.set("logininfo",JSON.stringify(res.data),{expires:2})
@@ -28,7 +28,7 @@ const Login = () => {
       setMsg(res.data.msg)
     }
   }
-  catch(err){
+  catch{
     setMsg("Error in Login")
   }
   }

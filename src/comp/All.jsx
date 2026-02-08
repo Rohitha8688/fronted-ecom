@@ -16,7 +16,7 @@ const All = () => {
     let cookieData=Cookies.get("logininfo")
     if(cookieData){
       let y=JSON.parse(cookieData)
-      axios.delete(`http://localhost:5000/delprod/${id}`,{"headers":{"authorization":y.token}}).then(()=>{ 
+      axios.delete(`https://backend-ecom-3.onrender.com/delprod/${id}`,{"headers":{"authorization":y.token}}).then(()=>{ 
         setDl(!dl)
       }).catch(()=>setMsg("Error deleting product"))
     }
@@ -28,7 +28,7 @@ const All = () => {
       let y=JSON.parse(x)
       obj.updstate(y)
     }
-    axios.get("http://localhost:5000/getprods").then((res) => {
+    axios.get("https://backend-ecom-3.onrender.com/getprods").then((res) => {
       setProds(res.data);
     });
     
@@ -41,7 +41,7 @@ const All = () => {
     else{
       let y=JSON.parse(cookieData)
       let pdata={"uid":y.uid,"pid":item._id,"title":item.title,"price":item.price,"img":item.img}
-      axios.post("http://localhost:5000/addcart",pdata,{"headers":{"authorization":y.token}}).then((res)=>{
+      axios.post("https://backend-ecom-3.onrender.com/addcart",pdata,{"headers":{"authorization":y.token}}).then((res)=>{
         setMsg(res.data.msg)
         if(res.data.count!=undefined)
         {
@@ -63,7 +63,7 @@ let edit=(id)=>{
   return <div className="prodcon">
     {prods.map((item)=>{
       return(<div className="prod" key={item._id}>
-      <img src={`http://localhost:5000/prodimgs/${item.img}`} alt={item.title} />
+      <img src={`https://backend-ecom-3.onrender.com/${item.img}`} alt={item.title} />
       <div className="info">
         <h3>{item.title}</h3>
       <p>Cat:{item.cat}</p>

@@ -18,7 +18,7 @@ const Search = () => {
       let y = JSON.parse(x);
       obj.updstate(y);
     }
-  }, [obj]);
+  }, []);
 
   let searchHandler = async () => {
     if (searchTerm.trim() === "") {
@@ -28,7 +28,7 @@ const Search = () => {
     }
     try {
       let res = await axios.get(
-        `http://localhost:5000/searchprod/${searchTerm}`
+        `https://backend-ecom-3.onrender.com/searchprod/${searchTerm}`
       );
       if (res.data.length === 0) {
         setMsg("No products found");
@@ -57,7 +57,7 @@ const Search = () => {
         img: item.img,
       };
       axios
-        .post("http://localhost:5000/addcart", pdata, {
+        .post("https://backend-ecom-3.onrender.com/addcart", pdata, {
           headers: { authorization: y.token },
         })
         .then((res) => {
@@ -130,7 +130,7 @@ const Search = () => {
           return (
             <div className="prod" key={item._id}>
               <img
-                src={`http://localhost:5000/prodimgs/${item.img}`}
+                src={`https://backend-ecom-3.onrender.com/prodimgs/${item.img}`}
                 alt={item.title}
               />
               <div className="info">

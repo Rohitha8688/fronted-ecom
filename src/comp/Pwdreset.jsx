@@ -10,7 +10,7 @@ const Pwdreset = () => {
     let [pwd,setPwd]=React.useState("")
     let naigate=useNavigate()
     let resetpwd=()=>{
-        axios.post("http://localhost:5000/resetpwd",{eid,otp,pwd}).then((res)=>{
+        axios.post("https://backend-ecom-3.onrender.com/resetpwd",{eid,otp,pwd}).then((res)=>{
             alert(res.data.msg)
             if(res.data.msg=="Password reset")
             {
@@ -20,7 +20,7 @@ const Pwdreset = () => {
     }
     let sendotp=()=>{
         setF(false)
-        axios.get(`http://localhost:5000/sendotp/${eid}`).then((res)=>{
+        axios.get(`https://backend-ecom-3.onrender.com/sendotp/${eid}`).then((res)=>{
             alert(res.data.msg)
             if(res.data.msg=="OTP sent")
             {

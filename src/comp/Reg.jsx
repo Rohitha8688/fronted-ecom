@@ -12,7 +12,7 @@ const Reg = () => {
   }
   let reg=async()=>{
     try{
-      let res=await axios.post("http://localhost:5000/reg",data)
+      let res=await axios.post("https://backend-ecom-3.onrender.com/reg",data)
       if(res.data.msg=="acc reated")
       {
         navigate("/login")
@@ -21,7 +21,7 @@ const Reg = () => {
       setMsg(res.data.msg)   
       }
      }
-      catch(err){
+      catch{
         setMsg("Error in Registration")
       }
   }

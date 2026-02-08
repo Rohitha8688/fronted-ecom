@@ -23,7 +23,7 @@ useEffect(()=>{
       navigate("/")
     }
   }
-})
+},[navigate,obj])
   let fun=(e)=>{
   let {name,value}=e.target
   setData({...data,[name]:value})
@@ -44,7 +44,7 @@ let addprod=async()=>{
     formdata.append(key,data[key])
   }
   try{
-    let res=await axios.post("http://localhost:5000/addprod",formdata,{
+    let res=await axios.post("https://backend-ecom-3.onrender.com/addprod",formdata,{
       headers:{
         "authorization":y.token
       }   
@@ -73,7 +73,7 @@ let addprod=async()=>{
         <option value="others">Others</option>
       </select>
       <input type="file" name='img' onChange={fun1} />
-      <button onClick={addprod}>Add Product</button>
+<button type="button" onClick={addprod}>Add Product</button>
 
     </div>
   )

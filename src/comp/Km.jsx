@@ -13,16 +13,16 @@ const Km = () => {
   let [value,setValue]=useState(5)
   let [f,setF]=useState(false)
   useEffect(()=>{
-    axios.get(`http://localhost:5000/getprodbyid/${id}`).then((res)=>{
+    axios.get(`https://backend-ecom-3.onrender.com/getprodbyid/${id}`).then((res)=>{
       setData(res.data)
     })
-  }, [f, id])
+  }, [f])
   let sub=()=>{
     let cookieData=Cookies.get("logininfo")
     if(cookieData){
       let y=JSON.parse(cookieData)
       let pdata={"pid":id,"uid":y.uid,"text":text,"rt":value} 
-      axios.post("http://localhost:5000/addrev",pdata,{"headers":{"authorization":y.token}}).then(()=>{
+      axios.post("https://backend-ecom-3.onrender.com/addrev",pdata,{"headers":{"authorization":y.token}}).then(()=>{
         setText("")
         setValue(5)
         setF(!f)
@@ -31,7 +31,7 @@ const Km = () => {
   }
   return (<>
     {data!=null&&<div>
-      <img src={`http://localhost:5000/prodimgs/${data.img}`} alt="Product Image" />
+      <img src={`https://backend-ecom-3.onrender.com/prodimgs/${data.img}`} alt="Product Image" />
       <p>Title:{data.title}</p>
       <p>Desc:{data.desc}</p>
       <p>Category:{data.cat}</p>
